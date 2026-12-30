@@ -1,0 +1,132 @@
+table _Measures
+	lineageTag: fb3eac22-4adc-4805-b7ac-0afc32f962ba
+	column _dummy
+		dataType: text
+		isHidden
+		sourceColumn: _dummy
+		summarizeBy: none
+		lineageTag: 6dcfaf0d-878f-4b80-ba31-aa8effcc9ca7
+	measure 'End Price' = CALCULATE(MAX(FactDailyPrice[price_usd]), LASTDATE(DimDate[date]))
+		formatString: $#,0
+		lineageTag: 7bd01605-93c1-440e-9cd6-b44c83b70419
+	measure 'Start Price' = CALCULATE(MAX(FactDailyPrice[price_usd]), FIRSTDATE(DimDate[date]))
+		formatString: $#,0
+		lineageTag: 5d87bb05-cc56-434c-a51c-176ab6151ed5
+	measure 'Period Return %' = DIVIDE([End Price], [Start Price]) - 1
+		formatString: 0.0%
+		lineageTag: c544cd82-82bd-4ea9-a1a3-53e5b89695cf
+	measure 'Annualised Volatility %' =
+			VAR s = STDEVX.S(FILTER(FactDailyPrice, NOT ISBLANK(FactDailyPrice[log_return])), FactDailyPrice[log_return])
+			RETURN s * SQRT(365)
+		formatString: 0.0%
+		lineageTag: 726beef9-b5a7-4e15-ad92-5238f2128b2f
+	measure 'Max Drawdown %' = MIN(FactDailyPrice[drawdown_from_peak_pct]) / 100
+		formatString: 0.0%
+		lineageTag: 11edce02-930e-49eb-8ebf-f6f521c04a16
+	measure 'Pct Days Down' = DIVIDE(COUNTROWS(FILTER(FactDailyPrice, FactDailyPrice[daily_return_pct] < 0)), COUNTROWS(FILTER(FactDailyPrice, NOT ISBLANK(FactDailyPrice[daily_return_pct]))))
+		formatString: 0.0%
+		lineageTag: 4b7c265f-2161-4811-9a08-61377773ebb6
+	measure 'Pct Days Abs Move GT 5' = DIVIDE(COUNTROWS(FILTER(FactDailyPrice, ABS(FactDailyPrice[daily_return_pct]) > 5)), COUNTROWS(FILTER(FactDailyPrice, NOT ISBLANK(FactDailyPrice[daily_return_pct]))))
+		formatString: 0.0%
+		lineageTag: b48f5c13-c1ea-4ff7-97f6-0bb164e03264
+	measure 'Worst Day %' = MIN(FactDailyPrice[daily_return_pct]) / 100
+		formatString: 0.0%
+		lineageTag: 735eb24a-5190-46a1-b3c6-3ca64a6a5da0
+	measure 'Best Day %' = MAX(FactDailyPrice[daily_return_pct]) / 100
+		formatString: 0.0%
+		lineageTag: 407b8f89-065f-49fe-b39f-b80f63750047
+	measure 'Recovery Needed %' = DIVIDE(MAX(FactDailyPrice[price_usd]), [End Price]) - 1
+		formatString: 0.0%
+		lineageTag: 1b7ec367-0536-4a83-a747-903af3c95a3a
+	measure 'Buy Any Day Down %' =
+			VAR endP = [End Price]
+			VAR entries = FILTER(ALLSELECTED(FactDailyPrice), FactDailyPrice[date] < MAX(DimDate[date]))
+			RETURN DIVIDE(COUNTROWS(FILTER(entries, FactDailyPrice[price_usd] > endP)), COUNTROWS(entries))
+		formatString: 0.0%
+		lineageTag: 60fd1662-7cb3-47a5-83d7-0407bf130b13
+	measure 'Indexed 100 (avg)' = AVERAGE(FactDailyPrice[indexed_100])
+		formatString: 0.00
+		lineageTag: ae487698-57bd-464f-a193-432a2cca1e2e
+	measure 'Drawdown % (avg)' = AVERAGE(FactDailyPrice[drawdown_from_peak_pct])
+		formatString: 0.00
+		lineageTag: 1626aa3e-1fe4-4733-8ff3-545c7b363a2c
+	measure 'Leverage Wipeout Move %' = DIVIDE(1, [Leverage Value])
+		formatString: 0.0%
+		lineageTag: e3c4225e-77b0-46f9-831c-10406a3ba378
+	measure 'Annual Fee Drag %' = 1 - POWER(1 - [FeePct Value] / 100, [TradesPerYear Value])
+		formatString: 0.0%
+		lineageTag: 04375159-59ef-4d65-8c67-8a4b3dd14a1f
+	measure 'Recovery From Trough %' = DIVIDE(1, 1 + [Max Drawdown %]) - 1
+		formatString: 0.0%
+		lineageTag: 292ef427-7b5a-54cd-94eb-7089aefabcca
+	measure '$1000 End Value' = 1000 * (1 + [Period Return %])
+		formatString: $#,0
+		lineageTag: cee5c771-3be2-5b5e-b05d-617cea441752
+	measure 'Days Below Peak 20' = COUNTROWS(FILTER(FactDailyPrice, FactDailyPrice[drawdown_from_peak_pct] < -20))
+		formatString: #,0
+		lineageTag: 6b803910-a38f-5e91-9b05-6c173bbc1038
+	measure 'Days Fall GT 5' = COUNTROWS(FILTER(FactDailyPrice, FactDailyPrice[daily_return_pct] < -5))
+		formatString: #,0
+		lineageTag: d4dce9ee-8087-5511-8de4-a9b159ca22bb
+	measure 'Wipeout Move Chart %' = DIVIDE(1, MAX(Leverage[Leverage]))
+		formatString: 0.0%
+		lineageTag: 2160111e-d4ad-553d-89e9-f3ccadfbe1e7
+	measure 'Fee Drag Chart %' = 1 - POWER(1 - [FeePct Value] / 100, MAX(TradesPerYear[TradesPerYear]))
+		formatString: 0.0%
+		lineageTag: b310d981-fa3c-5bca-9654-5ee34aac934b
+	measure 'Return 30D %' = VAR endD = MAX ( DimDate[date] )
+			VAR startP = CALCULATE ( MAX ( FactDailyPrice[price_usd] ), DimDate[date] = endD - 30 )
+			RETURN DIVIDE ( [End Price], startP ) - 1
+		formatString: 0.0%
+		lineageTag: 95d4e80e-b80f-4072-8f0a-5139a73a0888
+	measure 'Return 90D %' = VAR endD = MAX ( DimDate[date] )
+			VAR startP = CALCULATE ( MAX ( FactDailyPrice[price_usd] ), DimDate[date] = endD - 90 )
+			RETURN DIVIDE ( [End Price], startP ) - 1
+		formatString: 0.0%
+		lineageTag: d5e998ce-284f-4902-888d-c74bc9e32383
+	measure 'Return 180D %' = VAR endD = MAX ( DimDate[date] )
+			VAR startP = CALCULATE ( MAX ( FactDailyPrice[price_usd] ), DimDate[date] = endD - 180 )
+			RETURN DIVIDE ( [End Price], startP ) - 1
+		formatString: 0.0%
+		lineageTag: 6a238481-c0f8-4237-96fb-3f5b4b97b880
+	measure 'Rolling 30D Volatility %' = VAR endD = MAX ( DimDate[date] )
+			VAR windowRows = FILTER ( FactDailyPrice, FactDailyPrice[date] > endD - 30 && FactDailyPrice[date] <= endD && NOT ISBLANK ( FactDailyPrice[log_return] ) )
+			RETURN STDEVX.S ( windowRows, FactDailyPrice[log_return] ) * SQRT ( 365 )
+		formatString: 0.0%
+		lineageTag: ad2ba62a-2f23-492b-a423-5ef93650bb74
+	measure 'Current Drawdown %' = CALCULATE ( MAX ( FactDailyPrice[drawdown_from_peak_pct] ), LASTDATE ( DimDate[date] ) ) / 100
+		formatString: 0.0%
+		lineageTag: 6efb86fb-1f23-4da5-884b-0be3ea53c73b
+	measure 'Days Down' = COUNTROWS ( FILTER ( FactDailyPrice, FactDailyPrice[daily_return_pct] < 0 ) )
+		formatString: #,0
+		lineageTag: 917e8d39-3fbc-420b-be50-6e4928c1da43
+	measure 'Sharpe-like (0% Rf)' = VAR rows_ = FILTER ( FactDailyPrice, NOT ISBLANK ( FactDailyPrice[log_return] ) )
+			RETURN DIVIDE ( AVERAGEX ( rows_, FactDailyPrice[log_return] ), STDEVX.S ( rows_, FactDailyPrice[log_return] ) ) * SQRT ( 365 )
+		formatString: 0.00
+		lineageTag: c5b79641-b74e-4650-88f2-d7ca01798ade
+	measure 'Historical VaR 5 %' = PERCENTILEX.INC ( FILTER ( FactDailyPrice, NOT ISBLANK ( FactDailyPrice[daily_return_pct] ) ), FactDailyPrice[daily_return_pct], 0.05 ) / 100
+		formatString: 0.0%
+		lineageTag: 690040e7-652c-4d1b-ac5f-6b6f1f688730
+	measure 'Correlation with BTC' = VAR coinRows = FILTER ( FactDailyPrice, NOT ISBLANK ( FactDailyPrice[daily_return_pct] ) )
+			VAR paired = ADDCOLUMNS ( coinRows, "@btc", CALCULATE ( MAX ( FactDailyPrice[daily_return_pct] ), REMOVEFILTERS ( DimCoin ), REMOVEFILTERS ( FactDailyPrice ), FactDailyPrice[symbol] = "BTC", FactDailyPrice[date] = EARLIER ( FactDailyPrice[date] ) ) )
+			VAR mx = AVERAGEX ( paired, FactDailyPrice[daily_return_pct] )
+			VAR my = AVERAGEX ( paired, [@btc] )
+			RETURN DIVIDE ( SUMX ( paired, ( FactDailyPrice[daily_return_pct] - mx ) * ( [@btc] - my ) ), SQRT ( SUMX ( paired, ( FactDailyPrice[daily_return_pct] - mx ) ^ 2 ) * SUMX ( paired, ( [@btc] - my ) ^ 2 ) ) )
+		formatString: 0.00
+		lineageTag: 87c03085-575b-4ff5-8eeb-31a8deb902bb
+	measure 'Data Rows' = COUNTROWS ( FactDailyPrice )
+		formatString: #,0
+		lineageTag: b391fd07-250a-448a-9928-bfcfffdcfcc1
+	measure 'Missing Prices' = COUNTROWS ( FILTER ( FactDailyPrice, ISBLANK ( FactDailyPrice[price_usd] ) ) )
+		formatString: #,0
+		lineageTag: cece9c4b-5dc9-4309-9062-87b1fb938c49
+	partition _Measures = m
+		mode: import
+		source =
+			let
+			    Source = #table(type table [_dummy = type text], {
+			        {"x"}
+			    })
+			in
+			    Source
+	annotation PBI_ResultType = Table

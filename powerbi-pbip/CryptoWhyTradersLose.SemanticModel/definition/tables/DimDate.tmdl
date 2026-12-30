@@ -1,0 +1,50 @@
+table DimDate
+	lineageTag: 1cd870f3-e02a-453d-ba57-2c83d487073a
+	column date
+		dataType: date
+		formatString: yyyy-mm-dd
+		sourceColumn: date
+		summarizeBy: none
+		lineageTag: 564ccfb8-fddd-4dd2-a88e-5896d4b1520b
+	column year
+		dataType: int64
+		formatString: #,0
+		sourceColumn: year
+		summarizeBy: none
+		lineageTag: 4a3f438e-f3c3-4873-8b0a-442b928f3e35
+	column month
+		dataType: int64
+		formatString: #,0
+		sourceColumn: month
+		summarizeBy: none
+		lineageTag: a4e00b6a-b97c-4657-bab5-686287e1771e
+	column month_name
+		dataType: text
+		sourceColumn: month_name
+		summarizeBy: none
+		lineageTag: 68cda178-b017-48d4-a491-c48e3d16248d
+	column weekday
+		dataType: text
+		sourceColumn: weekday
+		summarizeBy: none
+		lineageTag: 44978a3b-b7ab-447e-9b53-3c505bacb494
+	column is_weekend
+		dataType: logical
+		sourceColumn: is_weekend
+		summarizeBy: none
+		lineageTag: 85ce25ed-6faf-4498-8774-59e3d7231aa4
+	partition DimDate = m
+		mode: import
+		source =
+			let
+			    Dates = List.Dates(#date(2025, 12, 31), 365, #duration(1, 0, 0, 0)),
+			    T = Table.FromList(Dates, Splitter.SplitByNothing(), {"date"}),
+			    Typed = Table.TransformColumnTypes(T, {{"date", type date}}),
+			    Y = Table.AddColumn(Typed, "year", each Date.Year([date]), Int64.Type),
+			    M = Table.AddColumn(Y, "month", each Date.Month([date]), Int64.Type),
+			    MN = Table.AddColumn(M, "month_name", each Date.MonthName([date]), type text),
+			    WD = Table.AddColumn(MN, "weekday", each Date.DayOfWeekName([date]), type text),
+			    WE = Table.AddColumn(WD, "is_weekend", each Date.DayOfWeek([date], Day.Monday) >= 5, type logical)
+			in
+			    WE
+	annotation PBI_ResultType = Table

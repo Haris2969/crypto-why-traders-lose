@@ -1,0 +1,15 @@
+table FeePct
+	lineageTag: e495e64d-2671-4775-be63-f8559ec8124e
+	column FeePct
+		dataType: double
+		formatString: 0.00
+		sourceColumn: FeePct
+		summarizeBy: none
+		lineageTag: ec31855d-aabe-4ccd-b4aa-fa010a9ceb2b
+	measure 'FeePct Value' = COALESCE(SELECTEDVALUE(FeePct[FeePct]), 0.1)
+		formatString: 0.00
+		lineageTag: 2a978736-0012-451a-9811-873f3eec8730
+	partition FeePct = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0.01, 1, 0.01), "FeePct", [Value])
+	annotation PBI_ResultType = Table

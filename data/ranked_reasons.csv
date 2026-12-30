@@ -1,0 +1,7 @@
+rank,reason,headline_evidence,evidence_strength,source
+1,Late entry / Fear Of Missing Out (FOMO),73–81% likely lost; median (middle) −$431 of $900,"Moderate — crypto-specific, modelled",Bank for International Settlements (BIS) Working Paper 1049 (2022/23); BIS Bulletin 69 (2023)
+2,Leverage,74–89% Contract for Difference (CFD) accounts lost; crypto CFD leverage cap 2:1; Bitcoin (BTC) fell more than 5% on 11/364 days,"Strong for CFDs, indirect for spot trading (buying the coin itself)",European Securities and Markets Authority (ESMA) / European Union (EU) national regulators (2018); CoinGecko computed
+3,Overtrading & fees,"Most active 11.4% per year versus 17.9% market, 18.5% least active","Strong mechanism, United States (US) equities (company shares)",Barber & Odean (2000)
+4,Day trading: persistence did not produce profits,"97% of 1,551 persistent (300+ day) traders lost","Strong population data, futures",Chague and co-authors (2020)
+5,Disposition effect,Realised 14.8% of gains vs 9.8% of losses,"Strong mechanism, US equities (company shares)",Odean (1998)
+6,"Volatility, recovery maths and fraud",Bitcoin volatility 50.1%; −55.6% maximum drawdown needs +125%; about 10% of United Kingdom (UK) consumers lost money to fraud,Computed + survey,CoinGecko computed; Financial Conduct Authority (FCA) (2026)

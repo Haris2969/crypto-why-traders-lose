@@ -1,0 +1,153 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "d1b985bfb24c4b419256",
+  "position": {
+    "x": 24,
+    "y": 104,
+    "z": 0,
+    "width": 800,
+    "height": 330,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RankedReasons"
+                    }
+                  },
+                  "Property": "rank"
+                }
+              },
+              "queryRef": "RankedReasons.rank",
+              "nativeQueryRef": "rank",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RankedReasons"
+                    }
+                  },
+                  "Property": "reason"
+                }
+              },
+              "queryRef": "RankedReasons.reason",
+              "nativeQueryRef": "reason",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RankedReasons"
+                    }
+                  },
+                  "Property": "headline_evidence"
+                }
+              },
+              "queryRef": "RankedReasons.headline_evidence",
+              "nativeQueryRef": "headline_evidence",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RankedReasons"
+                    }
+                  },
+                  "Property": "evidence_strength"
+                }
+              },
+              "queryRef": "RankedReasons.evidence_strength",
+              "nativeQueryRef": "evidence_strength",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RankedReasons"
+                    }
+                  },
+                  "Property": "source"
+                }
+              },
+              "queryRef": "RankedReasons.source",
+              "nativeQueryRef": "source",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "RankedReasons"
+                  }
+                },
+                "Property": "rank"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ranked reasons traders lose'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

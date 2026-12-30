@@ -1,0 +1,255 @@
+{
+  "name": "CryptoTheme.json",
+  "dataColors": [
+    "#FF3B5C",
+    "#00E68C",
+    "#FFB020",
+    "#22D3EE",
+    "#C084FC",
+    "#93A7B8",
+    "#7A1E33",
+    "#0E5C3F"
+  ],
+  "background": "#04070A",
+  "foreground": "#E8F1F8",
+  "tableAccent": "#00E68C",
+  "good": "#00E68C",
+  "neutral": "#FFB020",
+  "bad": "#FF3B5C",
+  "maximum": "#00E68C",
+  "center": "#FFB020",
+  "minimum": "#FF3B5C",
+  "null": "#63788A",
+  "textClasses": {
+    "callout": {
+      "fontSize": 40,
+      "fontFace": "Consolas",
+      "color": "#E8F1F8"
+    },
+    "title": {
+      "fontSize": 16,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#E8F1F8"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#93A7B8"
+    },
+    "label": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI",
+      "color": "#C7D6E2"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#04070A"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#04070A"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0D151F"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#1C2A38"
+              }
+            },
+            "radius": 12
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#93A7B8"
+              }
+            },
+            "fontSize": 11,
+            "fontFamily": "Consolas"
+          }
+        ],
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#C7D6E2"
+              }
+            },
+            "fontSize": 11
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#93A7B8"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#16222E"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#93A7B8"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#16222E"
+              }
+            }
+          }
+        ],
+        "legend": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#C7D6E2"
+              }
+            },
+            "fontSize": 11
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#E8F1F8"
+              }
+            },
+            "fontSize": 40,
+            "fontFamily": "Consolas"
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#93A7B8"
+              }
+            },
+            "fontSize": 11,
+            "fontFamily": "Consolas"
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "grid": [
+          {
+            "rowPadding": 6
+          }
+        ],
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#93A7B8"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#0D151F"
+              }
+            },
+            "fontSize": 11,
+            "fontFamily": "Consolas"
+          }
+        ],
+        "values": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#E8F1F8"
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": "#0D151F"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#101A26"
+              }
+            },
+            "fontSize": 12
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#C7D6E2"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#0D151F"
+              }
+            },
+            "fontFamily": "Consolas"
+          }
+        ],
+        "header": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#93A7B8"
+              }
+            },
+            "fontFamily": "Consolas"
+          }
+        ]
+      }
+    }
+  }
+}

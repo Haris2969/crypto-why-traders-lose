@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.1.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Crypto — Why Traders Lose"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6ca3b010-6327-44e5-a7be-4b14de036ae2"
+  }
+}

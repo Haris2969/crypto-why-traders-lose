@@ -1,0 +1,7 @@
+relationship a8ed5478-989e-4ca9-a159-a9f71e3cb31e
+	fromColumn: FactDailyPrice.date
+	toColumn: DimDate.date
+
+relationship 9da536c3-db1c-4192-ae9d-694788a63b9b
+	fromColumn: FactDailyPrice.coin_id
+	toColumn: DimCoin.coin_id

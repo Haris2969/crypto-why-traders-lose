@@ -1,0 +1,61 @@
+-- Why Do Traders Lose Money? — DAX measures (FactDailyPrice + DimDate + DimCoin)
+End Price = CALCULATE ( MAX ( FactDailyPrice[price_usd] ), LASTDATE ( DimDate[date] ) )
+Start Price = CALCULATE ( MAX ( FactDailyPrice[price_usd] ), FIRSTDATE ( DimDate[date] ) )
+Period Return % = DIVIDE ( [End Price], [Start Price] ) - 1
+Annualised Volatility % =
+    VAR s = STDEVX.S ( FILTER ( FactDailyPrice, NOT ISBLANK ( FactDailyPrice[log_return] ) ), FactDailyPrice[log_return] )
+    RETURN s * SQRT ( 365 )
+Max Drawdown % = MIN ( FactDailyPrice[drawdown_from_peak_pct] ) / 100
+Pct Days Down = DIVIDE ( COUNTROWS ( FILTER ( FactDailyPrice, FactDailyPrice[daily_return_pct] < 0 ) ), COUNTROWS ( FILTER ( FactDailyPrice, NOT ISBLANK ( FactDailyPrice[daily_return_pct] ) ) ) )
+Pct Days Abs Move GT 5 = DIVIDE ( COUNTROWS ( FILTER ( FactDailyPrice, ABS ( FactDailyPrice[daily_return_pct] ) > 5 ) ), COUNTROWS ( FILTER ( FactDailyPrice, NOT ISBLANK ( FactDailyPrice[daily_return_pct] ) ) ) )
+Worst Day % = MIN ( FactDailyPrice[daily_return_pct] ) / 100
+Best Day % = MAX ( FactDailyPrice[daily_return_pct] ) / 100
+Recovery Needed % = DIVIDE ( MAX ( FactDailyPrice[price_usd] ), [End Price] ) - 1
+Buy Any Day Down % =
+    VAR endP = [End Price]
+    VAR entries = FILTER ( ALLSELECTED ( FactDailyPrice ), FactDailyPrice[date] < MAX ( DimDate[date] ) )
+    RETURN DIVIDE ( COUNTROWS ( FILTER ( entries, FactDailyPrice[price_usd] > endP ) ), COUNTROWS ( entries ) )
+-- What-if (create numeric parameters Leverage, TradesPerYear, FeePct first)
+Leverage Wipeout Move % = DIVIDE ( 1, [Leverage Value] )
+Annual Fee Drag % = 1 - POWER ( 1 - [FeePct Value] / 100, [TradesPerYear Value] )
+
+-- Chart-first rebuild additions
+Recovery From Trough % = DIVIDE ( 1, 1 + [Max Drawdown %] ) - 1
+$1000 End Value = 1000 * ( 1 + [Period Return %] )
+Days Below Peak 20 = COUNTROWS ( FILTER ( FactDailyPrice, FactDailyPrice[drawdown_from_peak_pct] < -20 ) )
+Days Fall GT 5 = COUNTROWS ( FILTER ( FactDailyPrice, FactDailyPrice[daily_return_pct] < -5 ) )
+Wipeout Move Chart % = DIVIDE ( 1, MAX ( Leverage[Leverage] ) )
+Fee Drag Chart % = 1 - POWER ( 1 - [FeePct Value] / 100, MAX ( TradesPerYear[TradesPerYear] ) )
+Study % = AVERAGE ( StudyEvidence[pct] )
+
+-- 10/10 upgrade additions (rolling volatility, lookbacks, correlation, VaR, data quality)
+Return 30D % =
+    VAR endD = MAX ( DimDate[date] )
+    VAR startP = CALCULATE ( MAX ( FactDailyPrice[price_usd] ), DimDate[date] = endD - 30 )
+    RETURN DIVIDE ( [End Price], startP ) - 1
+Return 90D % =
+    VAR endD = MAX ( DimDate[date] )
+    VAR startP = CALCULATE ( MAX ( FactDailyPrice[price_usd] ), DimDate[date] = endD - 90 )
+    RETURN DIVIDE ( [End Price], startP ) - 1
+Return 180D % =
+    VAR endD = MAX ( DimDate[date] )
+    VAR startP = CALCULATE ( MAX ( FactDailyPrice[price_usd] ), DimDate[date] = endD - 180 )
+    RETURN DIVIDE ( [End Price], startP ) - 1
+Rolling 30D Volatility % =
+    VAR endD = MAX ( DimDate[date] )
+    VAR windowRows = FILTER ( FactDailyPrice, FactDailyPrice[date] > endD - 30 && FactDailyPrice[date] <= endD && NOT ISBLANK ( FactDailyPrice[log_return] ) )
+    RETURN STDEVX.S ( windowRows, FactDailyPrice[log_return] ) * SQRT ( 365 )
+Current Drawdown % = CALCULATE ( MAX ( FactDailyPrice[drawdown_from_peak_pct] ), LASTDATE ( DimDate[date] ) ) / 100
+Days Down = COUNTROWS ( FILTER ( FactDailyPrice, FactDailyPrice[daily_return_pct] < 0 ) )
+Sharpe-like (0% Rf) =
+    VAR rows_ = FILTER ( FactDailyPrice, NOT ISBLANK ( FactDailyPrice[log_return] ) )
+    RETURN DIVIDE ( AVERAGEX ( rows_, FactDailyPrice[log_return] ), STDEVX.S ( rows_, FactDailyPrice[log_return] ) ) * SQRT ( 365 )
+Historical VaR 5 % = PERCENTILEX.INC ( FILTER ( FactDailyPrice, NOT ISBLANK ( FactDailyPrice[daily_return_pct] ) ), FactDailyPrice[daily_return_pct], 0.05 ) / 100
+Correlation with BTC =
+    VAR coinRows = FILTER ( FactDailyPrice, NOT ISBLANK ( FactDailyPrice[daily_return_pct] ) )
+    VAR paired = ADDCOLUMNS ( coinRows, "@btc", CALCULATE ( MAX ( FactDailyPrice[daily_return_pct] ), REMOVEFILTERS ( DimCoin ), REMOVEFILTERS ( FactDailyPrice ), FactDailyPrice[symbol] = "BTC", FactDailyPrice[date] = EARLIER ( FactDailyPrice[date] ) ) )
+    VAR mx = AVERAGEX ( paired, FactDailyPrice[daily_return_pct] )
+    VAR my = AVERAGEX ( paired, [@btc] )
+    RETURN DIVIDE ( SUMX ( paired, ( FactDailyPrice[daily_return_pct] - mx ) * ( [@btc] - my ) ), SQRT ( SUMX ( paired, ( FactDailyPrice[daily_return_pct] - mx ) ^ 2 ) * SUMX ( paired, ( [@btc] - my ) ^ 2 ) ) )
+Data Rows = COUNTROWS ( FactDailyPrice )
+Missing Prices = COUNTROWS ( FILTER ( FactDailyPrice, ISBLANK ( FactDailyPrice[price_usd] ) ) )

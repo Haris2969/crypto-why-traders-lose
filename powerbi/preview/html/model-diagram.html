@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,'Segoe UI',Arial,sans-serif}
+body{width:1280px;height:720px;background:#04070A;color:#E8F1F8;overflow:hidden}
+.page{width:1280px;height:720px;padding:26px 34px 20px;background:radial-gradient(900px 420px at 85% -10%,rgba(0,230,140,.10),transparent 60%),radial-gradient(700px 380px at 0% 110%,rgba(255,59,92,.08),transparent 60%),#04070A}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.eyebrow{font:700 11px 'JetBrains Mono',Consolas,monospace;letter-spacing:2.5px;color:#00E68C}
+h1{font-size:38px;line-height:1.05;letter-spacing:-.5px;margin-top:6px}
+h1 .red{color:#FF3B5C} h1 .grn{color:#00E68C}
+.sub{color:#93A7B8;font-size:13.5px;margin-top:7px}
+.pageno{font:700 11px Consolas,monospace;color:#93A7B8;border:1px solid #1C2A38;border-radius:999px;padding:7px 12px;background:#0D151F;white-space:nowrap}
+.pageno b{color:#FFB020}
+.panel{background:rgba(13,21,31,.92);border:1px solid #1C2A38;border-radius:14px;padding:16px 18px}
+.ptitle{font:700 11px Consolas,monospace;letter-spacing:2px;color:#93A7B8;text-transform:uppercase}
+.footer{margin-top:14px;display:flex;justify-content:space-between;color:#63788A;font-size:11px}
+.footer .lab{color:#FFB020;font-weight:600}
+.mono{font-family:'JetBrains Mono',Consolas,monospace}
+</style></head><body><div class='page'><style>.gloss{margin-top:10px;border:1px solid #1C2A38;border-radius:10px;padding:7px 12px;color:#93A7B8;font-size:10.5px;line-height:1.45;background:rgba(13,21,31,.92)}.gloss b{color:#22D3EE}.page{padding:12px 30px 10px}h1{font-size:31px;margin-top:3px}.sub{font-size:12px;margin-top:4px;line-height:1.4}.panel{padding:11px 15px}.gloss{margin-top:7px;padding:5px 10px;font-size:10px}.footer{margin-top:6px;font-size:10px}svg{height:388px;width:100%}</style>
+<div class="top"><div><div class="eyebrow">DATA MODEL · STAR SCHEMA</div>
+<h1>Two facts, <span class="grn">kept apart on purpose</span></h1>
+<div class="sub">Market prices and research claims never join — so a study finding can never be averaged into a market Key Performance Indicator (KPI). PK = primary key · FK = foreign key.</div></div>
+<div class="pageno">MODEL <b>DIAGRAM</b></div></div>
+<svg width="1212" height="458" viewBox="0 0 1212 500" style="margin-top:14px">
+<rect x='20' y='30' width='300' height='190' rx='14' fill='#0D151F' stroke='#22D3EE' stroke-width='1.6'/>
+<rect x='20' y='30' width='300' height='38' rx='14' fill='#22D3EE' fill-opacity='.16'/>
+<text x='36' y='55' fill='#E8F1F8' font-size='16' font-weight='700' font-family='Consolas'>DimDate</text><text x='36' y='88' fill='#C7D6E2' font-size='13' font-family='Consolas'>date  (PK)</text><text x='36' y='109' fill='#C7D6E2' font-size='13' font-family='Consolas'>year · month · month_name</text><text x='36' y='130' fill='#C7D6E2' font-size='13' font-family='Consolas'>weekday · is_weekend</text>
+<text x='36' y='208' fill='#63788A' font-size='11.5'>Marked as date table</text>
+<rect x='20' y='270' width='300' height='190' rx='14' fill='#0D151F' stroke='#FFB020' stroke-width='1.6'/>
+<rect x='20' y='270' width='300' height='38' rx='14' fill='#FFB020' fill-opacity='.16'/>
+<text x='36' y='295' fill='#E8F1F8' font-size='16' font-weight='700' font-family='Consolas'>DimCoin</text><text x='36' y='328' fill='#C7D6E2' font-size='13' font-family='Consolas'>coin_id  (PK)</text><text x='36' y='349' fill='#C7D6E2' font-size='13' font-family='Consolas'>symbol (Bitcoin (BTC) to Dogecoin (DOGE))</text><text x='36' y='370' fill='#C7D6E2' font-size='13' font-family='Consolas'>coin_name</text>
+<text x='36' y='448' fill='#63788A' font-size='11.5'>5 coins · slicer source</text>
+<rect x='455' y='130' width='360' height='240' rx='14' fill='#0D151F' stroke='#00E68C' stroke-width='1.6'/>
+<rect x='455' y='130' width='360' height='38' rx='14' fill='#00E68C' fill-opacity='.16'/>
+<text x='471' y='155' fill='#E8F1F8' font-size='16' font-weight='700' font-family='Consolas'>FactDailyPrice</text><text x='471' y='188' fill='#C7D6E2' font-size='13' font-family='Consolas'>date  (FK) · coin_id  (FK)</text><text x='471' y='209' fill='#C7D6E2' font-size='13' font-family='Consolas'>price_usd · market_cap_usd</text><text x='471' y='230' fill='#C7D6E2' font-size='13' font-family='Consolas'>volume_usd</text><text x='471' y='251' fill='#C7D6E2' font-size='13' font-family='Consolas'>daily_return_pct · log_return</text><text x='471' y='272' fill='#C7D6E2' font-size='13' font-family='Consolas'>drawdown_from_peak_pct</text><text x='471' y='293' fill='#C7D6E2' font-size='13' font-family='Consolas'>indexed_100</text>
+<text x='471' y='358' fill='#63788A' font-size='11.5'>Grain: 1 row / coin / day · 1,825 rows</text>
+<rect x='905' y='30' width='290' height='190' rx='14' fill='#0D151F' stroke='#C084FC' stroke-width='1.6'/>
+<rect x='905' y='30' width='290' height='38' rx='14' fill='#C084FC' fill-opacity='.16'/>
+<text x='921' y='55' fill='#E8F1F8' font-size='16' font-weight='700' font-family='Consolas'>DimEvidence</text><text x='921' y='88' fill='#C7D6E2' font-size='13' font-family='Consolas'>source  (PK)</text><text x='921' y='109' fill='#C7D6E2' font-size='13' font-family='Consolas'>year · mechanism</text><text x='921' y='130' fill='#C7D6E2' font-size='13' font-family='Consolas'>evidence_strength</text>
+<text x='921' y='208' fill='#63788A' font-size='11.5'>Slicers: mechanism, strength</text>
+<rect x='905' y='270' width='290' height='190' rx='14' fill='#0D151F' stroke='#FF3B5C' stroke-width='1.6'/>
+<rect x='905' y='270' width='290' height='38' rx='14' fill='#FF3B5C' fill-opacity='.16'/>
+<text x='921' y='295' fill='#E8F1F8' font-size='16' font-weight='700' font-family='Consolas'>FactEvidenceClaim</text><text x='921' y='328' fill='#C7D6E2' font-size='13' font-family='Consolas'>source  (FK)</text><text x='921' y='349' fill='#C7D6E2' font-size='13' font-family='Consolas'>finding · sample</text><text x='921' y='370' fill='#C7D6E2' font-size='13' font-family='Consolas'>url</text>
+<text x='921' y='448' fill='#63788A' font-size='11.5'>Ranked reasons + studies</text>
+<path d='M320 125 C 390 125, 390 200, 455 210' fill='none' stroke='#22D3EE' stroke-width='2'/>
+<path d='M320 365 C 390 365, 390 300, 455 290' fill='none' stroke='#FFB020' stroke-width='2'/>
+<path d='M1050 220 L1050 270' fill='none' stroke='#C084FC' stroke-width='2'/>
+<text x='372' y='140' fill='#22D3EE' font-size='13' font-family='Consolas' font-weight='700'>1 → *</text>
+<text x='372' y='360' fill='#FFB020' font-size='13' font-family='Consolas' font-weight='700'>1 → *</text>
+<text x='1062' y='252' fill='#C084FC' font-size='13' font-family='Consolas' font-weight='700'>1 → *</text>
+<line x1='815' y1='250' x2='905' y2='250' stroke='#FF3B5C' stroke-width='2' stroke-dasharray='7 7'/>
+<text x='818' y='238' fill='#FF3B5C' font-size='12.5' font-family='Consolas' font-weight='700'>✕ NO RELATIONSHIP</text>
+<text x='818' y='272' fill='#93A7B8' font-size='11.5'>disconnected by design</text>
+<text x='455' y='405' fill='#93A7B8' font-size='12.5'>Single-direction filters Dim → Fact · 13 Data Analysis Expressions (DAX) measures · what-if parameters: Leverage, TradesPerYear, FeePct</text>
+</svg>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:2px">
+<div class="panel"><div class="ptitle" style="color:#00E68C">Market fact</div><p style="color:#93A7B8;font-size:13px;line-height:1.55;margin-top:7px">1,825 rows · 5 coins × 365 days. All KPI cards and charts calculate from here via Data Analysis Expressions (DAX).</p></div>
+<div class="panel"><div class="ptitle" style="color:#FF3B5C">Evidence fact — disconnected</div><p style="color:#93A7B8;font-size:13px;line-height:1.55;margin-top:7px">Study claims stay reference-only. With no relationship to prices, evidence cannot be averaged into a market measure.</p></div>
+<div class="panel"><div class="ptitle" style="color:#FFB020">What-if parameters</div><p style="color:#93A7B8;font-size:13px;line-height:1.55;margin-top:7px">Leverage 1–100 · TradesPerYear 1–1,000 · FeePct 0.01–1 — drive wipeout-move and fee-drag measures.</p></div></div><div class="gloss"><b>Glossary:</b> KPI = Key Performance Indicator · DAX = Data Analysis Expressions (Power BI formula language) · PK = primary key (unique row identifier) · FK = foreign key (link to another table) · Dim = dimension (lookup) table · Fact = fact (measured events) table · usd = United States dollars · pct = percent · url = web address · BTC = Bitcoin · DOGE = Dogecoin.</div><div class="footer"><span class="lab">Power BI (Business Intelligence) report design preview — rendered from build pack, not a Power BI Desktop screenshot</span><span>H. Consultation · Publisher: Haris Ali Paracha · Education only — not financial advice</span></div></div></body></html>

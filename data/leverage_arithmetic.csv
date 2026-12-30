@@ -1,0 +1,9 @@
+leverage,adverse_move_to_wipe_margin_pct_approx,note
+1,100.0,"Arithmetic only: ignores maintenance margin, fees, funding, slippage; real liquidation occurs earlier."
+2,50.0,"Arithmetic only: ignores maintenance margin, fees, funding, slippage; real liquidation occurs earlier."
+3,33.333333333333336,"Arithmetic only: ignores maintenance margin, fees, funding, slippage; real liquidation occurs earlier."
+5,20.0,"Arithmetic only: ignores maintenance margin, fees, funding, slippage; real liquidation occurs earlier."
+10,10.0,"Arithmetic only: ignores maintenance margin, fees, funding, slippage; real liquidation occurs earlier."
+20,5.0,"Arithmetic only: ignores maintenance margin, fees, funding, slippage; real liquidation occurs earlier."
+50,2.0,"Arithmetic only: ignores maintenance margin, fees, funding, slippage; real liquidation occurs earlier."
+100,1.0,"Arithmetic only: ignores maintenance margin, fees, funding, slippage; real liquidation occurs earlier."

@@ -1,0 +1,43 @@
+table RankedReasons
+	lineageTag: 492b9433-4171-43ac-91e6-aaf25df230a4
+	column rank
+		dataType: int64
+		formatString: #,0
+		sourceColumn: rank
+		summarizeBy: none
+		lineageTag: a78c1679-ddce-4d0b-9128-8587684bbac5
+	column reason
+		dataType: text
+		sourceColumn: reason
+		summarizeBy: none
+		lineageTag: fe2ced8b-8ab6-420a-a80f-a72abd38a6af
+	column headline_evidence
+		dataType: text
+		sourceColumn: headline_evidence
+		summarizeBy: none
+		lineageTag: dec80ab8-2e8f-4d94-9325-650c29db317c
+	column evidence_strength
+		dataType: text
+		sourceColumn: evidence_strength
+		summarizeBy: none
+		lineageTag: 5be5f2f8-65ec-48f4-aa23-d3c4b7062702
+	column source
+		dataType: text
+		sourceColumn: source
+		summarizeBy: none
+		lineageTag: bcbdafc1-b7b4-449f-8201-7624d525754c
+	partition RankedReasons = m
+		mode: import
+		source =
+			let
+			    Source = #table(type table [rank = Int64.Type, reason = type text, headline_evidence = type text, evidence_strength = type text, source = type text], {
+			        {1, "Late / FOMO entry", "73-81% likely lost; median -$431 of $900", "Moderate — crypto-specific, modelled", "BIS WP1049 (2022/23); BIS Bulletin 69 (2023)"},
+			        {2, "Leverage", "74-89% CFD accounts lost; crypto CFD cap 2:1; BTC fell >5% on 11/364 days", "Strong for CFDs, indirect for spot", "ESMA/EU NCAs (2018); CoinGecko computed"},
+			        {3, "Overtrading & fees", "Most active 11.4%/yr vs 17.9% market, 18.5% least active", "Strong mechanism, US equities", "Barber & Odean (2000)"},
+			        {4, "Day trading vs professionals", "97% of 1551 persistent (300+ day) traders lost", "Strong population data, futures", "Chague et al. (2020)"},
+			        {5, "Disposition effect", "Realised 14.8% of gains vs 9.8% of losses", "Strong mechanism, US equities", "Odean (1998)"},
+			        {6, "Volatility, recovery asymmetry & scams", "BTC vol 50.1%; -55.6% DD needs +125%; ~10% UK consumers lost to fraud", "Computed + survey", "CoinGecko computed; FCA (2026)"}
+			    })
+			in
+			    Source
+	annotation PBI_ResultType = Table

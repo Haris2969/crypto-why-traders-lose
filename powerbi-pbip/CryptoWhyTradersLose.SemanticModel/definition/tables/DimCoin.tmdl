@@ -1,0 +1,31 @@
+table DimCoin
+	lineageTag: 16c472b1-13e5-4a34-98f7-23825eb08368
+	column coin_id
+		dataType: text
+		sourceColumn: coin_id
+		summarizeBy: none
+		lineageTag: dfb6e247-4fbc-4138-9741-b2bc7631bc73
+	column symbol
+		dataType: text
+		sourceColumn: symbol
+		summarizeBy: none
+		lineageTag: beed0b41-1ca7-4fb6-9791-e276dc4da75f
+	column coin_name
+		dataType: text
+		sourceColumn: coin_name
+		summarizeBy: none
+		lineageTag: b2fb5d27-0698-4703-810b-5e0fd3024ec1
+	partition DimCoin = m
+		mode: import
+		source =
+			let
+			    Source = #table(type table [coin_id = type text, symbol = type text, coin_name = type text], {
+			        {"bitcoin", "BTC", "Bitcoin"},
+			        {"ethereum", "ETH", "Ethereum"},
+			        {"solana", "SOL", "Solana"},
+			        {"ripple", "XRP", "XRP"},
+			        {"dogecoin", "DOGE", "Dogecoin"}
+			    })
+			in
+			    Source
+	annotation PBI_ResultType = Table

@@ -1,0 +1,33 @@
+table StudyEvidence
+	lineageTag: 7970f643-d63a-5194-ad41-471b3e55a99a
+	column study
+		dataType: text
+		sourceColumn: study
+		summarizeBy: none
+		lineageTag: 71b78c41-773b-56ef-96db-f743e9c1776b
+	column pct
+		dataType: double
+		formatString: 0.0%
+		sourceColumn: pct
+		summarizeBy: none
+		lineageTag: e1057eb2-1a11-5280-bc73-8d889cea2a4e
+	measure 'Study %' = AVERAGE(StudyEvidence[pct])
+		formatString: 0.0%
+		lineageTag: 91d9df4a-49db-5562-9745-56928b28adde
+	partition StudyEvidence = m
+		mode: import
+		source =
+			let
+			    Source = #table(type table [study = type text, pct = type number], {
+				{"BIS crypto likely lost (low)", 0.73},
+				{"BIS crypto likely lost (high)", 0.81},
+				{"ESMA CFD lost (low)", 0.74},
+				{"ESMA CFD lost (high)", 0.89},
+				{"Persistent day traders lost", 0.97},
+				{"FCA fraud loss", 0.1},
+				{"Most active return/yr", 0.114},
+				{"Least active return/yr", 0.185}
+			    })
+			in
+			    Source
+	annotation PBI_ResultType = Table
