@@ -1,82 +1,132 @@
-# Why Do Traders Lose Money? — Crypto, in charts (interactive portfolio dashboard, PREVIEW ONLY)
+# Why Do Traders Lose Money? — Crypto Market Analysis
 
-**H. Consultation** · Publisher: **Haris Ali Paracha** — Business Analyst | Data Analyst | Power BI Developer
-**Not published.** Local: `crypto-why-traders-lose.html` (= `index.html`). Screenshots: `dashboard-screenshot.png`, `dashboard-screenshot-mobile.png`.
-**Education only — not financial advice.**
+An interactive Power BI dashboard that analyses why most retail crypto traders lose money, tying every reason to a verifiable number: market prices, drawdowns, fees, leverage and published study evidence. **Education only — not financial advice.**
 
-## Case study
-- **Question:** Why do most retail traders lose — and can each reason be tied to a verifiable number?
-- **Method:** CoinGecko daily prices (365d × 5 coins = 1,825 coin-days; 0 missing, 0 duplicates); returns,
-  drawdown, recovery, volatility, rolling volatility, correlation, VaR and Sharpe-like ratio computed from
-  prices. Study evidence kept in a separate, labelled layer — never averaged into market KPIs.
-- **Tools:** Power BI / DAX (PBIP semantic model), Excel live formulas, CSV modelling, interactive HTML.
-- **Takeaway:** Losses are structural: late entry, correlated falls (0.80–0.90 vs BTC), recovery asymmetry,
-  fees and leverage each take a measurable cut.
+![Overview](Screenshots/1.OVERVIEW.svg)
 
-## Interactivity (16 charts)
-Sticky slicers — coin (All/BTC/ETH/SOL/XRP/DOGE) × timeframe (30/90/180/365d) × explorer metric
-(indexed price / drawdown / daily returns) — recalculate KPIs, scoreboard and every market chart for the
-selected window (drawdown/underwater computed inside the window). Exact-value hover/tap tooltips on all
-charts, animated transitions (reduced-motion respected), fee/leverage calculators, mobile verified 390px.
-Charts: 1 explorer · 2 return+$1,000 · 3 drawdown · 4 underwater · 5 fall vs recovery · 6 days >20% below
-peak · 7 volatility · 8 daily-move histogram · 9 rolling 30d volatility · 10 correlation with BTC ·
-11 return by lookback · 12 study evidence · 13 trading activity · 14 disposition effect · 15 fee drag ·
-16 leverage wipeout.
+**▶ Live dashboard:** https://haris2969.github.io/haris-ali-paracha-portfolio/crypto-why-traders-lose.html
 
-## Key findings (tight)
-1. Late entry: 73–81% likely lost (BIS); median −$431 of $900.
-2. Holding did not rescue: Bitcoin −45.8%, $1,000→$542, 95.1% entry days underwater.
-3. Five coins ≠ protection: all −45.8% to −62.7%; underwater 95.1–98.6%; correlation vs BTC 0.80–0.90.
-4. Deep falls compound: −55.6% needs +125%; Dogecoin −71.0% needs +245%.
-5. Leverage: 74–89% of Contract for Difference (CFD) accounts lost; 20× wiped by −5%; Bitcoin fell >5% on 11/364 days.
-6. Trading often costs: 11.4%/yr most active vs 18.5% least active (shares); 0.10% fee × 250 ≈ 22.1%/yr.
-7. Risk stayed high: rolling 30d volatility ended 75.5–92.3% across the five coins.
+## Project Objective
 
-## Calculations (formula → Bitcoin result)
-| Measure | Formula | Result |
-|---|---|---|
-| Period return | end ÷ start − 1 | −45.8% |
-| $1,000 outcome | 1000 × (1 + return) | $542 |
-| Maximum drawdown | lowest (price ÷ running peak − 1) | −55.6% |
-| Recovery from trough | 1 ÷ (1 − fall) − 1 | +125% |
-| Recovery to window high | high ÷ end − 1 | +102.4% |
-| Rolling 30d volatility | st. dev. last 30 log returns × √365 | 90.5% at end |
-| Correlation vs BTC | Pearson r of daily returns | 0.80–0.90 (alts) |
-| Historical VaR 5% | 5th percentile of daily returns | −3.9% |
-| Sharpe-like (0% risk-free) | mean ÷ st. dev. log returns × √365 | −1.23 |
-| Underwater days | entry days above end price ÷ all | 95.1% |
-| Volatility | st. dev. daily log returns × √365 | 50.1% |
-| Fee drag | 1 − (1 − fee)^trades | 22.1% at 0.10%, 250/yr |
-| Leverage wipeout | 100% ÷ leverage | 5% at 20× |
+The objective of this project is to explain, with data, why retail traders lose: late entry after price rises, correlated market falls, recovery asymmetry after deep drawdowns, trading costs and leverage.
 
-Data: CoinGecko daily prices, Bitcoin (BTC)/Ethereum (ETH)/Solana (SOL)/XRP/Dogecoin (DOGE),
-31 Dec 2025–30 Dec 2026, retrieved 30 Dec 2026 (Coordinated Universal Time (UTC)), computed here; `data/` CSVs (source unchanged; derived `advanced_metrics.csv` + `rolling_30d_volatility.csv` added). BTC lookbacks: 30d −20.1% · 90d −42.7% · 180d −22.1%.
-Studies: BIS WP1049/Bulletin 69 (modelled) · ESMA/European Union (EU) 2018 (CFD) · Barber & Odean 2000 (shares) ·
-Chague et al. 2020 (Brazilian futures) · Odean 1998 (shares) · FCA 2026 (United Kingdom (UK) survey).
-Related-market evidence is labelled, never presented as crypto-spot measurement.
+## Dashboard Preview
 
-## Files
-HTML (16 interactive charts) · Excel workbook (14 sheets: `Charts_Calculations` 7 native charts,
-`Advanced_Calculations` live SUMIFS lookbacks + 2 charts, `Rolling_Volatility` 335 pts/coin + chart,
-`Data_Quality`) · `powerbi/` DAX (31 `_Measures` + Study % + 3 what-if) + theme + 4 preview pages ·
-`powerbi-pbip/` PBIP: 4 pages, 36 visuals, 11 new measures (lookbacks, rolling vol, correlation, VaR,
-Sharpe-like, data-quality counts) · `CryptoWhyTradersLose-PBIP.zip` re-zipped.
-Glossary (small print on dashboard): BTC/ETH/SOL/XRP/DOGE, BIS, ESMA, EU, FCA, CFD, Fear Of Missing Out (FOMO),
-drawdown, underwater, leverage, margin, liquidation, spot, altcoins, median, volatility, indexed 100, correlation, VaR, DAX.
+| Overview | Insights |
+|---|---|
+| ![Overview](Screenshots/1.OVERVIEW.svg) | ![Insights](powerbi/preview/page3-insights.png) |
 
-## Limits
-BIS modelled, not account records; CFD/share/futures = mechanism evidence; one down year; five large surviving
-coins (survivorship bias); daily prices hide intraday liquidation; fees/taxes excluded from market figures.
+Power BI report page previews (design previews, not Power BI Desktop screenshots) are in `powerbi/preview/`.
 
-## Validation
-KPIs recomputed independently from the cleaned CSV and cross-checked HTML/Excel/DAX; Excel lookback
-formulas recalculated headlessly (LibreOffice) and matched Python; PBIP JSON + visual query references
-validated 0 errors (Power BI Desktop first-open is the final check — Desktop cannot run here); desktop +
-mobile screenshots regenerated and visually checked; muted-text contrast raised (#b7cbdc on #0a141f).
+## Project Overview
 
+CoinGecko daily prices for 5 large coins over 365 days (1,825 coin-days, 31 Dec 2025–30 Dec 2026), 16 interactive charts, coin × timeframe slicers that recalculate every KPI, fee/leverage calculators and a labelled study-evidence layer kept separate from market KPIs.
 
-## Live dashboard
+| Dashboard Page | Description |
+|---|---|
+| **Overview** | LOSS formula, headline KPIs, coin/timeframe slicers |
+| **Analysis** | Price, drawdown, underwater, volatility, correlation charts |
+| **Insights** | Ranked reasons traders lose, with evidence strength |
+| **Calculations** | Every formula with its Bitcoin result |
 
-▶ https://haris2969.github.io/haris-ali-paracha-portfolio/crypto-why-traders-lose.html
+## Business Questions
 
-Publisher: Haris Ali Paracha. Portfolio project using public data — not client work.
+1. What share of retail crypto users actually lose money?
+2. Does holding, or spreading across large coins, prevent losses?
+3. How hard is recovery after a deep fall?
+4. How do fees and leverage turn volatility into account damage?
+
+## Key Performance Indicators (KPIs)
+
+| KPI | Value |
+|---|---:|
+| Retail crypto users likely lost (BIS study) | 73–81% |
+| Bitcoin 365-day return | −45.8% ($1,000 → ~$542) |
+| Bitcoin maximum drawdown | −55.6% (needs +125% to recover) |
+| Entry days underwater if held | 95.1% |
+| Correlation of altcoins with Bitcoin | 0.80–0.90 |
+| Fee drag at 0.10% × 250 trades/year | ≈22.1% of capital |
+
+## Key Findings
+
+### 1. Late Entry
+73–81% of retail crypto users likely lost (Bank for International Settlements); the median simulated investor lost $431 of $900.
+
+### 2. Holding Did Not Rescue Buyers
+Bitcoin fell 45.8% in the window; 95.1% of entry days were underwater if held to the end.
+
+### 3. Five Coins ≠ Protection
+All five coins fell (−45.8% to −62.7%) with 0.80–0.90 correlation to Bitcoin.
+
+### 4. Deep Falls Are Hard to Recover
+A −55.6% drawdown needs +125% just to break even; Dogecoin's −71.0% needs about +245%.
+
+### 5. Leverage and Fees Compound the Damage
+74–89% of retail CFD (contract for difference) accounts lost; at 20× leverage a 5% fall wipes margin. Frequent trading adds a measurable fee hurdle.
+
+## Business Recommendations
+
+- Treat position size and entry timing as risk controls, not afterthoughts.
+- Assume large coins fall together; diversification inside crypto is limited.
+- Avoid leverage that a normal daily move can wipe out.
+- Count fees as a return hurdle before trading frequently.
+
+## Known Issues and Next Steps
+
+| # | Issue | Evidence | Suggested Improvement |
+|---|---|---|---|
+| 1 | Study evidence is modelled, not account records | BIS estimate, related-market studies labelled | Add account-level data if ever available |
+| 2 | One down year, five surviving coins | Survivorship bias | Extend window and coin set |
+| 3 | Daily prices hide intraday liquidation | No intraday data | Add intraday series |
+
+## Tools & Technologies
+
+- **Microsoft Power BI Desktop:** Dashboard development and interactive visualisations (PBIP project, 35 DAX measures).
+- **DAX:** Returns, drawdown, recovery, volatility, correlation, VaR and fee-drag measures.
+- **Power Query and Data Model:** Star schema in `powerbi/star-schema.md`.
+- **Excel:** Workbook with 14 sheets and live formulas.
+- **Git and GitHub:** Version control, project management, and documentation.
+
+## Repository Structure
+
+```text
+crypto-why-traders-lose/
+│
+├── README.md
+├── index.html (live dashboard)
+│
+├── PowerBI/
+│   └── README.md (how to open the PBIP project / zip)
+├── powerbi-pbip/ (Power BI project — open in Power BI Desktop)
+├── powerbi/ (theme, DAX, Power Query steps, page previews)
+├── data/ (CoinGecko prices + study evidence CSVs)
+│
+├── Documentation/
+│   └── Case-Study.md
+├── Screenshots/
+│   └── 1.OVERVIEW.svg
+└── live-dashboard/
+    └── index.html
+```
+
+## How to Use
+
+1. Open the live dashboard link above, or download `CryptoWhyTradersLose-PBIP.zip` from this repository.
+2. Install and open [Microsoft Power BI Desktop](https://www.microsoft.com/en-us/power-platform/products/power-bi/desktop).
+3. Unzip and open the `.pbip` project file, then Refresh. Save As → `.pbix` if you need a PBIX.
+4. Use the coin/timeframe slicers to recalculate KPIs for any window.
+5. Excel alternative: open `crypto-why-traders-lose-workbook.xlsx`.
+
+## Project Documentation
+
+- [Case Study](Documentation/Case-Study.md)
+- [Power BI Guide](PowerBI/README.md)
+
+*Portfolio project using public data — not a paid client engagement. Publisher: Haris Ali Paracha. Education only — not financial advice.*
+
+---
+
+**Project:** Why Do Traders Lose Money? — Crypto Market Analysis  
+**Tool:** Microsoft Power BI  
+**Author:** Haris Ali Paracha  
+**GitHub:** [Haris2969](https://github.com/Haris2969)
